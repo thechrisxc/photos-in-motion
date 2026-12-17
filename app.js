@@ -11,7 +11,7 @@ function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2
 function status(k){message=k;$('status').textContent=k?w(k):''}
 function langUI(){
  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
- $('creator-site').href='https://thechrisxc.github.io/thechrisxc/?lang='+document.documentElement.lang;
+ $('creator-site').href='https://thechrisxc.com/?lang='+document.documentElement.lang;
  document.querySelectorAll('[data-copy]').forEach(e=>{if(e.dataset.copy==='title')e.innerHTML=w('title');else e.textContent=w(e.dataset.copy)});
  $('language').textContent=lang==='en'?'繁中':'EN';
  $('language').setAttribute('aria-label',lang==='en'?'切換繁體中文':'Switch to English');
