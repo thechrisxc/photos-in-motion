@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thechrisxc.github.io/photos-in-motion/sitemap.xml
