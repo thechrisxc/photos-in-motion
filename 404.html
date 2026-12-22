@@ -34,7 +34,13 @@ a{display:inline-flex;align-items:center;justify-content:center;margin-top:22px;
 </main>
 <script>
 try{
-  const s=localStorage.getItem('pim-language');
+  const q=new URLSearchParams(location.search).get('lang');
+  let stored;
+  try { stored=localStorage.getItem('pim-language'); } catch {}
+  const s=q==='en'?'en':['zh','zh-TW','zh-Hant'].includes(q)?'zh-Hant':stored;
+  const linkLang=s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''))?'zh-Hant':'en';
+  document.getElementById('a').href='/photos-in-motion/?lang='+linkLang;
+
   if(s==='zh-Hant'||(!s&&/^zh\b/i.test(navigator.language||''))){
     document.documentElement.lang='zh-Hant';
     document.getElementById('h').textContent='找不到這個頁面';
