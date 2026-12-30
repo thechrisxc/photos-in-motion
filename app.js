@@ -449,7 +449,7 @@ async function sample(auto = false) {
   if (!auto) { adding = true; controls(); }
   try {
     const items = await Promise.all(Array.from({ length: 12 }, async (_, i) => {
-      const url = `sample-${i}.webp?v=16`;
+      const url = `sample-${i}.webp?v=17`;
       const img = await loadImg(url);
       return { img, thumbUrl: url, name: `Sample ${i + 1}`, demo: true };
     }));
